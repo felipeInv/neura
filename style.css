@@ -1,0 +1,103 @@
+/* ===== Variáveis ===== */
+:root{
+  --bg:#0A0D0B; --card:#111613; --borda:#1f2c24; --texto:#e6efe9; --mudo:#7f9087;
+  --neon:#00FF88; --glow:0 0 14px rgba(0,255,136,.35); --erro:#ff5c6c;
+  --mono:'JetBrains Mono','Space Mono',monospace; --sans:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{
+  margin:0; font:16px/1.5 var(--sans); color:var(--texto); background-color:var(--bg);
+  /* grid sutil no fundo */
+  background-image:linear-gradient(rgba(0,255,136,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,136,.035) 1px,transparent 1px);
+  background-size:36px 36px; min-height:100vh;
+}
+[hidden]{display:none!important}
+h1,h2,h3,.num,.logo{font-family:var(--mono)}
+h2{margin:0 0 .25rem} h3{margin:0}
+.mudo{color:var(--mudo);margin:.25rem 0 1rem}
+.erro{color:var(--erro);font-size:.9rem;min-height:1.2em;white-space:pre-line}
+
+/* ===== Topo ===== */
+header{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.75rem 1rem;border-bottom:1px solid var(--borda);background:rgba(10,13,11,.9);position:sticky;top:0;z-index:5;backdrop-filter:blur(6px)}
+.logo{color:var(--neon);font-weight:700;letter-spacing:.04em;text-shadow:var(--glow)}
+.logo.grande{font-size:2.6rem;margin:0}
+nav{display:flex;gap:.25rem;flex:1}
+nav button{background:none;color:var(--mudo);border:0;padding:.4rem .7rem;box-shadow:none}
+nav button.ativo{color:var(--neon);box-shadow:inset 0 -2px 0 var(--neon)}
+.usuario{display:flex;align-items:center;gap:.5rem;color:var(--mudo);font-size:.9rem}
+
+main{max-width:900px;margin:0 auto;padding:1.25rem 1rem 4rem}
+
+/* ===== Componentes ===== */
+.card{background:var(--card);border:1px solid var(--borda);border-radius:10px;padding:1rem}
+button{font:600 .9rem var(--sans);background:var(--neon);color:#04110a;border:0;border-radius:8px;padding:.6rem 1rem;cursor:pointer;transition:box-shadow .2s,transform .1s}
+button:hover{box-shadow:var(--glow)} button:active{transform:scale(.97)}
+button.sec{background:transparent;color:var(--texto);border:1px solid var(--borda)}
+button.sec:hover{border-color:var(--neon);color:var(--neon)}
+button.perigo:hover{border-color:var(--erro);color:var(--erro);box-shadow:none}
+button:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
+input,select,textarea{width:100%;background:#0c110e;color:var(--texto);border:1px solid var(--borda);border-radius:8px;padding:.6rem .75rem;font:inherit;margin:.25rem 0 .75rem}
+textarea{font-family:var(--mono);font-size:.85rem;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--neon);box-shadow:var(--glow)}
+label{font-size:.85rem;color:var(--mudo)}
+.linha{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.barra{height:8px;background:#0c110e;border-radius:99px;overflow:hidden;border:1px solid var(--borda)}
+.barra i{display:block;height:100%;background:var(--neon);box-shadow:var(--glow);transition:width .6s ease}
+
+/* ===== Login ===== */
+.login{max-width:360px;margin:8vh auto 0;text-align:center}
+.login .card{text-align:left}
+
+/* ===== Dashboard ===== */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin:1rem 0}
+.stat{text-align:center}
+.stat .num{display:block;font-size:1.8rem;color:var(--neon)}
+.stat span:last-child{font-size:.8rem;color:var(--mudo)}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.75rem}
+.ponto{cursor:pointer;display:flex;flex-direction:column;gap:.6rem;transition:border-color .2s}
+.ponto:hover,.ponto:focus-visible{border-color:var(--neon)}
+.ponto .topo{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline}
+.nivel-tag{font-family:var(--mono);font-size:.8rem;color:var(--neon);white-space:nowrap}
+.notas{font-size:.85rem;color:var(--mudo)}
+.notas b{font-family:var(--mono);color:var(--texto)}
+.vazio{text-align:center;padding:2rem 1rem;color:var(--mudo)}
+
+/* ===== Ponto fraco ===== */
+.voltar{margin-bottom:.75rem}
+.nivel{margin-top:.75rem}
+.nivel.bloqueado{opacity:.5}
+.nivel.atual{border-color:var(--neon);box-shadow:var(--glow)}
+.nivel header{all:unset;display:flex;justify-content:space-between;gap:.5rem;align-items:center;margin-bottom:.4rem}
+.status{font-family:var(--mono);font-size:.75rem;color:var(--mudo)}
+.atual .status,.concluido .status{color:var(--neon)}
+details.missao{border:1px solid var(--borda);border-radius:8px;padding:.6rem .8rem;margin-top:.5rem;background:#0e1410}
+details.missao summary{cursor:pointer;display:flex;justify-content:space-between;gap:.5rem}
+details.feita summary span:first-child{text-decoration:line-through;color:var(--mudo)}
+.xp{font-family:var(--mono);color:var(--neon);font-size:.85rem;white-space:nowrap}
+.dica{border-left:2px solid var(--neon);padding-left:.6rem;color:#b9cdc1;font-size:.92rem}
+.refl{font-size:.88rem;color:var(--mudo);font-style:italic}
+
+/* ===== Check-in ===== */
+.grafico{width:100%;height:auto;display:block}
+.grafico text{fill:var(--mudo);font:10px var(--mono)}
+.hist{list-style:none;padding:0;margin:.75rem 0 0;font-size:.9rem;color:var(--mudo)}
+.hist li{padding:.35rem 0;border-bottom:1px solid var(--borda)}
+
+/* ===== Modal, LEVEL UP e aviso ===== */
+dialog{background:var(--card);color:var(--texto);border:1px solid var(--neon);border-radius:12px;width:min(92vw,420px);box-shadow:var(--glow)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+#levelup{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(0,0,0,.85);text-align:center;animation:fade .3s}
+#levelup strong{display:block;font:700 clamp(2.5rem,12vw,5rem) var(--mono);color:var(--neon);text-shadow:0 0 30px var(--neon);animation:pulso .7s ease-out}
+#levelup small,#levelup span{color:var(--mudo);font-family:var(--mono)}
+#toast{position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,20px);background:var(--card);border:1px solid var(--neon);padding:.6rem 1rem;border-radius:8px;opacity:0;pointer-events:none;transition:.3s;z-index:30}
+#toast.vis{opacity:1;transform:translate(-50%,0)}
+@keyframes fade{from{opacity:0}}
+@keyframes pulso{from{transform:scale(.4);opacity:0}60%{transform:scale(1.12)}}
+
+@media(max-width:560px){
+  .stats{gap:.4rem}.stat .num{font-size:1.3rem}
+  header{gap:.5rem}.usuario{margin-left:auto}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

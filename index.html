@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Barra superior (só aparece logado) -->
+<header id="topo" hidden>
+  <span class="logo">neura</span>
+  <nav id="menu">
+    <button data-ir="dashboard">Painel</button>
+    <button data-ir="checkin">Check-in</button>
+    <button data-ir="importar">Importar</button>
+  </nav>
+  <span class="usuario"><span id="nomeUsuario"></span> <button id="btnSair" class="sec">Sair</button></span>
+</header>
+
+<main>
+  <!-- 1. Login / Cadastro -->
+  <section id="tela-login" class="tela login">
+    <h1 class="logo grande">neura</h1>
+    <p class="mudo">Evolua seus pontos fracos, missão por missão.</p>
+    <div class="card">
+      <label for="lgUser">E-mail</label>
+      <input id="lgUser" type="email" autocomplete="email">
+      <label for="lgPass">Senha</label>
+      <input id="lgPass" type="password" autocomplete="current-password">
+      <p id="lgMsg" class="erro" role="alert"></p>
+      <div class="linha">
+        <button id="btnEntrar">Entrar</button>
+        <button id="btnCadastrar" class="sec">Criar conta</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Dashboard -->
+  <section id="tela-dashboard" class="tela" hidden></section>
+  <!-- 3. Ponto fraco -->
+  <section id="tela-ponto" class="tela" hidden></section>
+  <!-- 4. Check-in -->
+  <section id="tela-checkin" class="tela" hidden></section>
+
+  <!-- 5. Importar -->
+  <section id="tela-importar" class="tela" hidden>
+    <h2>Importar conteúdo</h2>
+    <p class="mudo">Cole o JSON de um ponto fraco com níveis e missões.</p>
+    <textarea id="jsonEntrada" rows="14" spellcheck="false" placeholder='{ "ponto_fraco": "..." }'></textarea>
+    <div id="impErros" class="erro" role="alert"></div>
+    <div class="linha">
+      <button id="btnImportar">Validar e importar</button>
+      <button id="btnExemplo" class="sec">Copiar exemplo de JSON</button>
+    </div>
+  </section>
+</main>
+
+<!-- Modal de reflexão ao concluir missão -->
+<dialog id="dlgReflexao">
+  <h3 id="dlgTitulo">Concluir missão</h3>
+  <label for="txtReflexao">Reflexão (opcional)</label>
+  <textarea id="txtReflexao" rows="4" placeholder="O que você aprendeu ou sentiu?"></textarea>
+  <div class="linha">
+    <button id="btnConfirmar">Concluir missão</button>
+    <button id="btnCancelar" class="sec">Cancelar</button>
+  </div>
+</dialog>
+
+<div id="levelup" hidden><div><small>nível concluído</small><strong>LEVEL UP</strong><span id="luTexto"></span></div></div>
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
